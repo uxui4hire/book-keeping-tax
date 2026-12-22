@@ -1,0 +1,6 @@
+<div class="wrap dash"><?php $atab = 'claims'; require __DIR__ . '/_nav.php'; ?>
+<div><h1 style="font-size:32px">Claims</h1>
+<div class="tw"><table class="t"><thead><tr><th>When</th><th>Listing</th><th>Claimant</th><th>Verification note</th><th>Status</th><th></th></tr></thead><tbody>
+<?php foreach ($rows as $r): ?><tr><td><?= e(relative_time($r['created_at'])) ?></td><td><a href="/bookkeeper/<?= e($r['slug']) ?>" target="_blank"><?= e($r['lname']) ?></a><br><span class="muted small"><?= e($r['lemail']) ?></span></td><td><?= e($r['uname']) ?><br><span class="small"><?= e($r['uemail']) ?></span></td><td class="small"><?= nl2br(e($r['note'])) ?></td><td><span class="pill <?= $r['status'] === 'approved' ? 'g' : ($r['status'] === 'rejected' ? 'r' : 'y') ?>"><?= e($r['status']) ?></span></td>
+<td><?php if ($r['status'] === 'pending'): ?><form method="post" action="/admin/claims/<?= (int)$r['id'] ?>" style="display:flex;gap:6px"><?= csrf_field() ?><button class="btn btn-green btn-sm" name="do" value="approve">Approve</button><button class="btn btn-ghost btn-sm" name="do" value="reject">Reject</button></form><?php endif; ?></td></tr><?php endforeach; ?>
+<?= $rows ? '' : '<tr><td colspan="6" class="muted">No claims yet.</td></tr>' ?></tbody></table></div></div></div>
